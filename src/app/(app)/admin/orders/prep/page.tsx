@@ -9,6 +9,12 @@ import { computeInvoiceAmount } from "@/lib/order-amount";
 import { getInvoiceExtraRecipient, getPaymentTermDays } from "@/lib/settings";
 import { addContact, updateInvoiceExtraRecipient, updatePaymentTermDays } from "./actions";
 
+// Číslo zmluvy = posledné 3 číslice (080), od čísla 1000 posledné 4 (1080).
+function contractLabel(orderNumber: string) {
+  const last4 = orderNumber.slice(-4);
+  return last4.length === 4 && last4.startsWith("0") ? last4.slice(1) : last4;
+}
+
 export default async function InvoicePrepPage() {
   const profile = await getProfile();
   if (!profile) redirect("/login");
@@ -41,7 +47,7 @@ export default async function InvoicePrepPage() {
         isHourly && !o.order_number
           ? `KW ${isoWeekNumber(o.order_date)} — ${siteName} — ${o.hours ?? "?"}h`
           : o.order_number
-            ? o.order_number.slice(-3)
+            ? contractLabel(o.order_number)
             : "";
       return {
         id: o.id,
