@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getProfile } from "@/lib/get-profile";
 import { AvailabilityDayCard } from "@/components/availability-day-card";
 import { TaskRow } from "@/components/task-row";
+import { DocumentAlert } from "@/components/document-alert";
 import { addTask } from "./actions";
 import { DAY_NAMES, parseWeekParam, weekDates, adjacentWeekParams } from "@/lib/week";
 import { todayISO } from "@/lib/dates";
@@ -81,6 +82,8 @@ export default async function DashboardPage({
     return (
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 md:px-8 md:py-8">
         <h1 className="text-2xl font-semibold text-ink-900">Nástenka</h1>
+
+        <DocumentAlert />
 
         <section className="card border-amber-900/40 bg-amber-500/10 p-5 shadow-[0_0_40px_-12px_rgba(240,162,58,0.35)]">
           <h2 className="mb-4 font-semibold text-ink-900">Úlohy ({pendingTasks.length})</h2>

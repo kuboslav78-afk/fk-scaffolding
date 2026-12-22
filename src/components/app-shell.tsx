@@ -16,6 +16,7 @@ type NavItem = {
 const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard", label: "Nástenka" },
   { href: "/hodiny", label: "Hodiny" },
+  { href: "/doklady", label: "Doklady" },
   { href: "/admin", label: "Administrácia", adminOnly: true },
   { href: "/admin/employees", label: "Zamestnanci", adminOnly: true },
   { href: "/admin/sites", label: "Stavby", adminOnly: true },
