@@ -11,6 +11,8 @@ function monthOf(iso: string) {
 
 type Site = { id: string; name: string; project_number: string | null };
 
+const NEW_SITE = "__new__";
+
 export function OrderForm({ sites }: { sites: Site[] }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [isPending, startTransition] = useTransition();
@@ -22,6 +24,7 @@ export function OrderForm({ sites }: { sites: Site[] }) {
   const [workType, setWorkType] = useState("");
   const [siteId, setSiteId] = useState("");
   const [newSiteName, setNewSiteName] = useState("");
+  const [creatingSite, setCreatingSite] = useState(false);
   const [projectNumber, setProjectNumber] = useState("");
   const [orderDate, setOrderDate] = useState(todayISO());
   const [displayMonth, setDisplayMonth] = useState(monthOf(todayISO()));
@@ -33,6 +36,15 @@ export function OrderForm({ sites }: { sites: Site[] }) {
   const [hours, setHours] = useState("");
   const [hourlyRate, setHourlyRate] = useState("");
   const [fullInvoice, setFullInvoice] = useState(false);
+
+  function handleSiteSelect(value: string) {
+    if (value === NEW_SITE) {
+      setSiteId("");
+      setCreatingSite(true);
+      return;
+    }
+    setSiteId(value);
+  }
 
   function recomputeHourlyPrice(nextHours: string, nextRate: string) {
     const h = parseFloat(nextHours);
@@ -80,6 +92,7 @@ export function OrderForm({ sites }: { sites: Site[] }) {
       if (matchedSite) {
         setSiteId(matchedSite.id);
         setNewSiteName("");
+        setCreatingSite(false);
       } else {
         setSiteId("");
         setNewSiteName(p.site_description ?? "");
@@ -148,11 +161,11 @@ export function OrderForm({ sites }: { sites: Site[] }) {
         className="input"
       />
 
-      {siteId === "" && !newSiteName ? (
+      {siteId === "" && !newSiteName && !creatingSite ? (
         <select
           name="site_id"
           value={siteId}
-          onChange={(e) => setSiteId(e.target.value)}
+          onChange={(e) => handleSiteSelect(e.target.value)}
           className="input"
         >
           <option value="">Bez stavby</option>
@@ -161,17 +174,23 @@ export function OrderForm({ sites }: { sites: Site[] }) {
               {s.name}
             </option>
           ))}
+          <option value={NEW_SITE}>+ Nová stavba…</option>
         </select>
-      ) : newSiteName ? (
+      ) : newSiteName || creatingSite ? (
         <div className="space-y-1 rounded-lg border border-amber-900/40 bg-amber-500/10 p-2">
           <p className="text-xs text-amber-300">
-            V databáze sa nenašla zodpovedajúca stavba — vytvorí sa nová:
+            {creatingSite
+              ? "Nová stavba — zadaj jej názov:"
+              : "V databáze sa nenašla zodpovedajúca stavba — vytvorí sa nová:"}
           </p>
           <input
             type="text"
             name="new_site_name"
             value={newSiteName}
             onChange={(e) => setNewSiteName(e.target.value)}
+            placeholder="Názov stavby"
+            required
+            autoFocus={creatingSite}
             className="input"
           />
           <input type="hidden" name="project_number" value={projectNumber} />
@@ -180,6 +199,7 @@ export function OrderForm({ sites }: { sites: Site[] }) {
             onClick={() => {
               setNewSiteName("");
               setSiteId("");
+              setCreatingSite(false);
             }}
             className="text-xs text-ink-400 underline hover:text-ink-600"
           >
@@ -191,7 +211,7 @@ export function OrderForm({ sites }: { sites: Site[] }) {
           <select
             name="site_id"
             value={siteId}
-            onChange={(e) => setSiteId(e.target.value)}
+            onChange={(e) => handleSiteSelect(e.target.value)}
             className="input"
           >
             <option value="">Bez stavby</option>
@@ -200,6 +220,7 @@ export function OrderForm({ sites }: { sites: Site[] }) {
                 {s.name}
               </option>
             ))}
+            <option value={NEW_SITE}>+ Nová stavba…</option>
           </select>
         </div>
       )}

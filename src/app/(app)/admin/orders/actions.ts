@@ -50,15 +50,27 @@ export async function createOrder(formData: FormData): Promise<{ error: string }
   const newSiteName = String(formData.get("new_site_name") ?? "").trim();
 
   if (!siteId && newSiteName) {
-    const { data: newSite } = await supabase
+    // Stavba s rovnakým názvom už existuje → použiť ju namiesto duplikátu.
+    const { data: existingSite } = await supabase
       .from("sites")
-      .insert({
-        name: newSiteName,
-        project_number: formData.get("project_number") || null,
-      })
       .select("id")
-      .single();
-    siteId = newSite?.id ?? "";
+      .eq("name", newSiteName)
+      .limit(1)
+      .maybeSingle();
+
+    if (existingSite) {
+      siteId = existingSite.id;
+    } else {
+      const { data: newSite } = await supabase
+        .from("sites")
+        .insert({
+          name: newSiteName,
+          project_number: formData.get("project_number") || null,
+        })
+        .select("id")
+        .single();
+      siteId = newSite?.id ?? "";
+    }
   }
 
   const orderDate = String(formData.get("order_date") ?? "");
