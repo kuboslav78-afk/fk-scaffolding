@@ -42,12 +42,14 @@ export default async function HodinyPage() {
 
   if (isForemanSomewhere) {
     const siteIds = foremanSites!.map((s) => s.id);
-    const { data: pending } = await supabase
+    let pendingQuery = supabase
       .from("work_hours")
       .select("id, work_date, hours_worked, site_id, sites(name), profiles!employee_id(full_name)")
       .in("site_id", siteIds)
-      .eq("approved", false)
-      .order("work_date", { ascending: false });
+      .eq("approved", false);
+    // Vlastné hodiny si vedúci stavby schváliť nemôže (RLS), tak mu ich ani neponúkame.
+    if (profile.role !== "admin") pendingQuery = pendingQuery.neq("employee_id", profile.id);
+    const { data: pending } = await pendingQuery.order("work_date", { ascending: false });
 
     pendingApprovals = (pending ?? []).map((h) => ({
       id: h.id,
