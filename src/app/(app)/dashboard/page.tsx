@@ -2,11 +2,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile } from "@/lib/get-profile";
-import { WeekAssignmentCell } from "@/components/week-assignment-cell";
 import { AvailabilityDayCard } from "@/components/availability-day-card";
 import { TaskRow } from "@/components/task-row";
 import { addTask } from "./actions";
-import { DAY_NAMES, parseWeekParam, weekParamString, weekDates, adjacentWeekParams } from "@/lib/week";
+import { DAY_NAMES, parseWeekParam, weekDates, adjacentWeekParams } from "@/lib/week";
 import { todayISO } from "@/lib/dates";
 import { formatThousands } from "@/lib/format";
 
@@ -24,7 +23,6 @@ export default async function DashboardPage({
   const rangeStart = days[0];
   const rangeEnd = days[6];
   const { prevParam, nextParam } = adjacentWeekParams(monday);
-  const weekParam = weekParamString(monday);
 
   const supabase = await createClient();
 
@@ -37,7 +35,6 @@ export default async function DashboardPage({
 
     const [
       { data: employees },
-      { data: sites },
       { data: assignments },
       { data: availabilities },
       { data: tasks },
@@ -49,7 +46,6 @@ export default async function DashboardPage({
         .select("id, full_name")
         .in("role", ["employee", "foreman"])
         .order("full_name"),
-      supabase.from("sites").select("id, name").order("name"),
       supabase
         .from("site_assignments")
         .select("employee_id, work_date, site_id")
@@ -68,14 +64,6 @@ export default async function DashboardPage({
       supabase.from("orders").select("price").gte("order_date", startOfMonth).lt("order_date", startOfNextMonth),
       supabase.from("invoices").select("id, amount, due_date").eq("paid", false),
     ]);
-
-    const assignmentMap = new Map<string, string>();
-    for (const a of assignments ?? []) assignmentMap.set(`${a.employee_id}_${a.work_date}`, a.site_id);
-
-    const availabilityMap = new Map<string, "work" | "off">();
-    for (const a of availabilities ?? []) {
-      availabilityMap.set(`${a.employee_id}_${a.work_date}`, a.status as "work" | "off");
-    }
 
     const assignedSlotsThisWeek = assignments?.length ?? 0;
     const totalSlots = (employees?.length ?? 0) * 7;
@@ -155,57 +143,6 @@ export default async function DashboardPage({
             <p className="mt-1 text-2xl font-semibold text-brand-400">{offRequests}</p>
           </div>
         </section>
-
-        <div className="flex items-center justify-between">
-          <h2 className="font-semibold text-ink-900">Týždenný rozpis</h2>
-          <div className="flex items-center gap-1">
-            <Link href={`/dashboard?week=${prevParam}`} className="btn-ghost btn-sm px-2">
-              ←
-            </Link>
-            <Link href="/dashboard" className="btn-ghost btn-sm">
-              tento týždeň
-            </Link>
-            <Link href={`/dashboard?week=${nextParam}`} className="btn-ghost btn-sm px-2">
-              →
-            </Link>
-          </div>
-        </div>
-
-        <div className="card overflow-x-auto p-5">
-          <table className="w-full min-w-[900px] border-collapse">
-            <thead>
-              <tr className="border-b border-ink-100 text-left text-xs font-medium uppercase tracking-wide text-ink-500">
-                <th className="pb-2 pr-3">Zamestnanec</th>
-                {days.map((d, i) => (
-                  <th key={d} className="pb-2 pr-3">
-                    {DAY_NAMES[i]}
-                    <br />
-                    <span className="normal-case text-ink-400">{d}</span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {employees?.map((e) => (
-                <tr key={e.id} className="border-b border-ink-100 align-top text-sm">
-                  <td className="whitespace-nowrap py-2.5 pr-3 font-medium text-ink-900">{e.full_name}</td>
-                  {days.map((d) => (
-                    <td key={d} className="py-2.5 pr-3">
-                      <WeekAssignmentCell
-                        employeeId={e.id}
-                        date={d}
-                        siteId={assignmentMap.get(`${e.id}_${d}`) ?? null}
-                        sites={sites ?? []}
-                        availabilityStatus={availabilityMap.get(`${e.id}_${d}`)}
-                      />
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {!employees?.length && <p className="py-4 text-sm text-ink-400">Zatiaľ žiadni zamestnanci.</p>}
-        </div>
       </div>
     );
   }
