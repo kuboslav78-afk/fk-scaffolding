@@ -1,57 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  /* "Nočná zmena" — predvolená téma je tmavá, prepínač na svetlú je v sidebar dole pri mene. */
   color-scheme: dark;
-  --background: #0a0908;
-  --foreground: #f2ede2;
-  --surface: #141210;
-  --card: #1c1a17;
+  --background: #0d0d0c;
+  --foreground: #f2efe6;
+  --surface: #0d0d0c;
+  --card: #141412;
 
-  --color-brand-50: #fef8ee;
-  --color-brand-100: #fdedd2;
-  --color-brand-200: #fad9a4;
-  --color-brand-300: #f7bf6c;
-  --color-brand-400: #f39d38;
-  --color-brand-500: #ef7f16;
-  --color-brand-600: #d9640c;
-  --color-brand-700: #b44b0c;
-  --color-brand-800: #913c12;
-  --color-brand-900: #763312;
+  --color-brand-50: #fff3ee;
+  --color-brand-100: #ffe2d6;
+  --color-brand-200: #ffc4ad;
+  --color-brand-300: #ff9b75;
+  --color-brand-400: #ff6a33;
+  --color-brand-500: #ff5a1f;
+  --color-brand-600: #e8480f;
+  --color-brand-700: #b8380b;
+  --color-brand-800: #8f2e0d;
+  --color-brand-900: #74280f;
 
-  /* ink škála obrátená oproti pôvodnej svetlej téme: 50 = najbližšie k pozadiu, 950 = takmer biely text */
-  --color-ink-50: #16140f;
-  --color-ink-100: #211e19;
-  --color-ink-200: #332f28;
-  --color-ink-300: #453f36;
-  --color-ink-400: #5c574d;
-  --color-ink-500: #797365;
-  --color-ink-600: #9a9186;
-  --color-ink-700: #b7ad9e;
-  --color-ink-800: #cfc7b8;
-  --color-ink-900: #e3ddd0;
-  --color-ink-950: #f2ede2;
+  --color-amber-300: #ff9b75;
+  --color-amber-400: #ff7a45;
+  --color-emerald-400: #c8f135;
+  --color-red-400: #ff8066;
+
+  --color-ink-50: #161614;
+  --color-ink-100: #262521;
+  --color-ink-200: #34322d;
+  --color-ink-300: #4d4a43;
+  --color-ink-400: #7d796f;
+  --color-ink-500: #a29e93;
+  --color-ink-600: #b9b5aa;
+  --color-ink-700: #cfcbc0;
+  --color-ink-800: #ded9ce;
+  --color-ink-900: #f2efe6;
+  --color-ink-950: #fffdf7;
 }
 
 /* Svetlá téma — presný obrat tmavej škály (rovnaké odtiene, opačný smer). Brand farby ostávajú rovnaké. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #f7f4ee;
-  --foreground: #16140f;
-  --surface: #ffffff;
-  --card: #fbf9f5;
+  --background: #f2efe6;
+  --foreground: #0d0d0c;
+  --surface: #f2efe6;
+  --card: #fbf9f3;
 
-  --color-ink-50: #f2ede2;
-  --color-ink-100: #e3ddd0;
-  --color-ink-200: #cfc7b8;
-  --color-ink-300: #b7ad9e;
-  --color-ink-400: #9a9186;
-  --color-ink-500: #797365;
-  --color-ink-600: #5c574d;
-  --color-ink-700: #453f36;
-  --color-ink-800: #332f28;
-  --color-ink-900: #211e19;
-  --color-ink-950: #16140f;
+  --color-brand-400: #b8380b;
+  --color-amber-300: #8f2e0d;
+  --color-amber-400: #9a3412;
+  --color-emerald-400: #3f6212;
+  --color-red-400: #b91c1c;
+
+  --color-ink-50: #ebe7dc;
+  --color-ink-100: #ded9ce;
+  --color-ink-200: #cbc6ba;
+  --color-ink-300: #a29e93;
+  --color-ink-400: #7d796f;
+  --color-ink-500: #5f5c54;
+  --color-ink-600: #4d4a43;
+  --color-ink-700: #34322d;
+  --color-ink-800: #262521;
+  --color-ink-900: #161614;
+  --color-ink-950: #0d0d0c;
 }
 
 @theme inline {
@@ -59,8 +68,15 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-card: var(--card);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-plex);
+
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
 
   --color-brand-50: var(--color-brand-50);
   --color-brand-100: var(--color-brand-100);
@@ -102,105 +118,89 @@ tbody tr:hover {
   background-color: color-mix(in srgb, var(--color-ink-100) 55%, transparent);
 }
 
-@keyframes scaffold-sway-left {
-  0%,
-  100% {
-    transform: perspective(1100px) rotateY(12deg) rotateX(3deg) translateY(0px) translateZ(0px);
-  }
-  50% {
-    transform: perspective(1100px) rotateY(21deg) rotateX(-2deg) translateY(-18px) translateZ(30px);
-  }
-}
-
-@keyframes scaffold-sway-right {
-  0%,
-  100% {
-    transform: perspective(1100px) rotateY(-12deg) rotateX(3deg) translateY(-12px) translateZ(0px);
-  }
-  50% {
-    transform: perspective(1100px) rotateY(-21deg) rotateX(-2deg) translateY(6px) translateZ(30px);
-  }
-}
-
-.animate-scaffold-left {
-  animation: scaffold-sway-left 8.5s ease-in-out infinite;
-  transform-style: preserve-3d;
-}
-.animate-scaffold-right {
-  animation: scaffold-sway-right 10s ease-in-out infinite;
-  transform-style: preserve-3d;
-}
-
-@keyframes beacon-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-    r: 4;
-  }
-  50% {
-    opacity: 1;
-    r: 6.5;
-  }
-}
-.animate-beacon-pulse {
-  animation: beacon-pulse 2.1s ease-in-out infinite;
-  transform-origin: center;
-}
-
-@keyframes trail-run {
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-.animate-trail-a {
-  animation: trail-run 6s linear infinite;
-}
-.animate-trail-b {
-  animation: trail-run 6s linear infinite;
-  animation-delay: -3s;
-}
-
 @layer components {
   .card {
-    @apply rounded-xl border border-ink-200 bg-card;
+    @apply border border-ink-200 bg-card;
+    border-top: 2px solid var(--foreground);
   }
 
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 border-2 px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-wide transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-br from-brand-400 to-brand-600 px-3.5 py-2 text-sm font-semibold text-[#241a06] transition-all duration-150 hover:shadow-[0_0_20px_-6px_rgba(240,162,58,0.7)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+    @apply border-brand-500 bg-brand-500 text-[#0d0d0c] hover:border-ink-950 hover:bg-ink-950 hover:text-background;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-ink-200 bg-ink-50 px-3.5 py-2 text-sm font-medium text-ink-700 transition-all duration-150 hover:bg-ink-100 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+    @apply border-ink-950 text-ink-950 hover:bg-ink-950 hover:text-background;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium text-ink-500 transition-all duration-150 hover:bg-ink-100 hover:text-ink-900 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+    @apply border-transparent text-ink-600 hover:border-ink-950 hover:text-ink-950;
   }
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-900/60 px-3.5 py-2 text-sm font-medium text-red-400 transition-all duration-150 hover:bg-red-950/40 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+    @apply border-red-400 text-red-400 hover:bg-red-400 hover:text-background;
   }
   .btn-sm {
-    @apply px-2.5 py-1 text-xs;
+    @apply px-2.5 py-1 text-[11px];
   }
 
   .input {
-    @apply w-full rounded-lg border border-ink-200 bg-card px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20;
+    @apply w-full border-2 border-ink-300 bg-transparent px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 focus:border-brand-500 focus:outline-none;
+  }
+  select.input option {
+    background: var(--card);
   }
   .label {
-    @apply mb-1 block text-xs font-medium text-ink-600;
+    @apply mb-1 block font-mono text-[11px] uppercase tracking-wider text-ink-500;
   }
 
-  .badge {
-    @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+  .badge,
+  .badge-success,
+  .badge-warning,
+  .badge-danger,
+  .badge-neutral {
+    @apply inline-flex items-center border border-current px-2 py-0.5 font-mono text-[11px] font-semibold uppercase;
   }
   .badge-success {
-    @apply inline-flex items-center rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-400 transition-transform duration-150 active:scale-[0.96];
+    @apply text-emerald-400;
   }
   .badge-warning {
-    @apply inline-flex items-center rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-400 transition-transform duration-150 active:scale-[0.96];
+    @apply text-amber-400;
   }
   .badge-danger {
-    @apply inline-flex items-center rounded-full bg-red-500/15 px-2 py-0.5 text-xs font-medium text-red-400 transition-transform duration-150 active:scale-[0.96];
+    @apply text-red-400;
   }
   .badge-neutral {
-    @apply inline-flex items-center rounded-full bg-ink-100 px-2 py-0.5 text-xs font-medium text-ink-600 transition-all duration-150 hover:bg-ink-200 active:scale-[0.96];
+    @apply text-ink-600 hover:bg-ink-100;
   }
+}
+
+/* Nadpisy: zúžené verzálky. Mimo @layer, aby prebili utility triedy na stránkach. */
+h1,
+h2,
+.display {
+  font-stretch: 62%;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.95;
+  overflow-wrap: break-word;
+}
+h1 {
+  font-size: clamp(2.75rem, 7vw, 5rem);
+}
+h2 {
+  font-size: 1.6rem;
+}
+.card p.text-2xl,
+.card p.text-xl {
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: 2.75rem;
+  line-height: 1;
+}
+th {
+  font-family: var(--font-plex), monospace;
+  letter-spacing: 0.08em;
 }

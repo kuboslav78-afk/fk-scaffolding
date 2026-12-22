@@ -99,7 +99,7 @@ export default async function DiaryCalendarPage({
                   <span
                     className={
                       "flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 text-xs font-semibold " +
-                      (isToday ? "bg-brand-500 text-[#241a06]" : "text-ink-500")
+                      (isToday ? "bg-brand-500 text-[#0d0d0c]" : "text-ink-500")
                     }
                   >
                     {dayNum}

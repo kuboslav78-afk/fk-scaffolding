@@ -1,10 +1,10 @@
 "use client";
 
+import { AuthShell } from "@/components/auth-shell";
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { CosmicDustBackground } from "@/components/cosmic-dust-background";
 
 function ForgotPasswordForm() {
   const expired = useSearchParams().get("expired");
@@ -34,11 +34,11 @@ function ForgotPasswordForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative z-10 w-full max-w-sm space-y-5 rounded-2xl border border-[#332f28] bg-[#1c1a17] p-8"
+      className="space-y-5"
     >
-      <div className="space-y-1 text-center">
-        <h1 className="text-xl font-semibold text-[#f2ede2]">Zabudnuté heslo</h1>
-        <p className="text-sm text-[#9a9186]">Pošleme ti odkaz na nastavenie nového hesla.</p>
+      <div className="space-y-2">
+        <h1>Zabudnuté heslo</h1>
+        <p className="text-sm text-ink-500">Pošleme ti odkaz na nastavenie nového hesla.</p>
       </div>
 
       {expired && (
@@ -46,26 +46,26 @@ function ForgotPasswordForm() {
       )}
 
       {sent ? (
-        <p className="text-sm text-amber-300">
+        <p className="text-sm text-amber-400">
           Ak účet s týmto emailom existuje, poslali sme naň odkaz. Otvor ho v tom istom prehliadači.
         </p>
       ) : (
         <>
           <div className="space-y-1">
-            <label className="mb-1 block text-xs font-medium text-[#b7ad9e]">Email</label>
+            <label className="label">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-[#332f28] bg-[#141210] px-3 py-2 text-sm text-[#f2ede2] focus:border-[#f0a23a] focus:outline-none focus:ring-2 focus:ring-[#f0a23a]/20"
+              className="input py-3"
             />
           </div>
           {error && <p className="text-sm text-red-400">{error}</p>}
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-gradient-to-br from-[#ffcf7a] to-[#f0a23a] px-3.5 py-2.5 text-sm font-semibold text-[#241a06] disabled:cursor-not-allowed disabled:opacity-50"
+            className="btn-primary w-full py-4 text-sm"
           >
             {loading ? "Odosielam…" : "Poslať odkaz"}
           </button>
@@ -73,7 +73,7 @@ function ForgotPasswordForm() {
       )}
 
       <div className="text-center">
-        <Link href="/login" className="text-xs text-[#9a9186] hover:text-[#f0a23a]">
+        <Link href="/login" className="text-xs text-ink-500 hover:text-brand-400">
           Späť na prihlásenie
         </Link>
       </div>
@@ -83,11 +83,10 @@ function ForgotPasswordForm() {
 
 export default function ForgotPasswordPage() {
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0a0908] px-4">
-      <CosmicDustBackground />
+    <AuthShell>
       <Suspense>
         <ForgotPasswordForm />
       </Suspense>
-    </div>
+    </AuthShell>
   );
 }
