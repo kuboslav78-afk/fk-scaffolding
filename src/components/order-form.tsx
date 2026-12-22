@@ -169,12 +169,12 @@ export function OrderForm({ sites }: { sites: Site[] }) {
           className="input"
         >
           <option value="">Bez stavby</option>
+          <option value={NEW_SITE}>+ Nová stavba…</option>
           {sites.map((s) => (
             <option key={s.id} value={s.id}>
               {s.name}
             </option>
           ))}
-          <option value={NEW_SITE}>+ Nová stavba…</option>
         </select>
       ) : newSiteName || creatingSite ? (
         <div className="space-y-1 rounded-lg border border-amber-900/40 bg-amber-500/10 p-2">
@@ -215,12 +215,12 @@ export function OrderForm({ sites }: { sites: Site[] }) {
             className="input"
           >
             <option value="">Bez stavby</option>
+            <option value={NEW_SITE}>+ Nová stavba…</option>
             {sites.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}
               </option>
             ))}
-            <option value={NEW_SITE}>+ Nová stavba…</option>
           </select>
         </div>
       )}
