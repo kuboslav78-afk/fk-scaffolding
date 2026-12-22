@@ -40,12 +40,10 @@ export async function parseOrderPdfAction(formData: FormData) {
   }
 }
 
-export async function createOrder(formData: FormData): Promise<{ error: string } | undefined> {
-  const requester = await getProfile();
-  if (requester?.role !== "admin") return { error: "Nemáš oprávnenie." };
+type Supabase = Awaited<ReturnType<typeof createClient>>;
 
-  const supabase = await createClient();
-
+/** Vráti id vybranej stavby; ak je zadaný názov novej stavby, nájde existujúcu s rovnakým názvom alebo ju vytvorí. */
+async function resolveSiteId(supabase: Supabase, formData: FormData) {
   let siteId = String(formData.get("site_id") ?? "");
   const newSiteName = String(formData.get("new_site_name") ?? "").trim();
 
@@ -72,6 +70,17 @@ export async function createOrder(formData: FormData): Promise<{ error: string }
       siteId = newSite?.id ?? "";
     }
   }
+
+  return siteId;
+}
+
+export async function createOrder(formData: FormData): Promise<{ error: string } | undefined> {
+  const requester = await getProfile();
+  if (requester?.role !== "admin") return { error: "Nemáš oprávnenie." };
+
+  const supabase = await createClient();
+
+  const siteId = await resolveSiteId(supabase, formData);
 
   const orderDate = String(formData.get("order_date") ?? "");
   const displayMonth = String(formData.get("display_month") ?? "") || orderDate.slice(0, 7);
@@ -428,6 +437,8 @@ export async function updateOrder(orderId: string, formData: FormData) {
 
   const supabase = await createClient();
 
+  const siteId = await resolveSiteId(supabase, formData);
+
   const orderDate = String(formData.get("order_date") ?? "");
   const displayMonth = String(formData.get("display_month") ?? "") || orderDate.slice(0, 7);
 
@@ -436,7 +447,7 @@ export async function updateOrder(orderId: string, formData: FormData) {
     .update({
       order_number: formData.get("order_number") || null,
       customer_name: formData.get("customer_name") || null,
-      site_id: formData.get("site_id") || null,
+      site_id: siteId || null,
       work_type: formData.get("work_type") || null,
       order_date: orderDate,
       display_month: displayMonth,
