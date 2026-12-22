@@ -91,6 +91,17 @@ body {
   color: var(--foreground);
 }
 
+/* Tabuľky: sumy a čísla pod sebou zarovnané, riadok pod kurzorom zvýraznený. */
+table {
+  font-variant-numeric: tabular-nums;
+}
+tbody tr {
+  transition: background-color 120ms;
+}
+tbody tr:hover {
+  background-color: color-mix(in srgb, var(--color-ink-100) 55%, transparent);
+}
+
 @keyframes scaffold-sway-left {
   0%,
   100% {
@@ -151,7 +162,7 @@ body {
 
 @layer components {
   .card {
-    @apply rounded-xl border border-ink-100 bg-card shadow-[0_1px_2px_rgba(0,0,0,0.3)];
+    @apply rounded-xl border border-ink-200 bg-card;
   }
 
   .btn-primary {
