@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getProfile } from "@/lib/get-profile";
 
 export async function addWorkHours(formData: FormData) {
   const supabase = await createClient();
@@ -49,15 +50,14 @@ export async function deleteWorkHours(id: string) {
 }
 
 export async function approveWorkHours(id: string) {
+  const requester = await getProfile();
+  if (!requester || requester.role === "employee") return;
+
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return;
 
   await supabase
     .from("work_hours")
-    .update({ approved: true, approved_by: user.id, approved_at: new Date().toISOString() })
+    .update({ approved: true, approved_by: requester.id, approved_at: new Date().toISOString() })
     .eq("id", id);
 
   revalidatePath("/hodiny");
