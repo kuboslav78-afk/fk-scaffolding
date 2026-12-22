@@ -4,7 +4,6 @@ import { getProfile } from "@/lib/get-profile";
 import { OrdersSubnav } from "@/components/orders-subnav";
 import { InvoicePrepForm } from "@/components/invoice-prep-form";
 import { DeleteContactButton } from "@/components/delete-contact-button";
-import { isoWeekNumber } from "@/lib/dates";
 import { computeInvoiceAmount } from "@/lib/order-amount";
 import { getInvoiceExtraRecipient, getPaymentTermDays } from "@/lib/settings";
 import { addContact, updateInvoiceExtraRecipient, updatePaymentTermDays } from "./actions";
@@ -45,7 +44,7 @@ export default async function InvoicePrepPage() {
       const siteName: string = o.sites?.short_name || o.sites?.name || "bez stavby";
       const defaultLabel =
         isHourly && !o.order_number
-          ? `KW ${isoWeekNumber(o.order_date)} — ${siteName} — ${o.hours ?? "?"}h`
+          ? `${siteName} ${o.hours != null ? String(o.hours).replace(".", ",") : "?"} hod`
           : o.order_number
             ? contractLabel(o.order_number)
             : "";
@@ -71,7 +70,7 @@ export default async function InvoicePrepPage() {
         <h2 className="mb-1 font-semibold text-ink-900">Podklady pre faktúry</h2>
         <p className="text-sm text-ink-500">
           Objednávka sa tu zobrazí až po nastavení dátumu vystavenia priamo v Objednávkach (tlačidlo
-          "označiť"). Vyber ktoré poslať a priprav email pre účtovníčku.
+          &quot;označiť&quot;). Vyber ktoré poslať a priprav email pre účtovníčku.
         </p>
       </div>
 
