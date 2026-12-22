@@ -130,12 +130,12 @@ export function EditableOrderRow({
                   className="input"
                 >
                   <option value="">Bez stavby</option>
+                  <option value={NEW_SITE}>+ Nová stavba…</option>
                   {sites.map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.name}
                     </option>
                   ))}
-                  <option value={NEW_SITE}>+ Nová stavba…</option>
                 </select>
               )}
             </div>
