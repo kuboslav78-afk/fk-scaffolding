@@ -22,6 +22,7 @@ const WORK_TYPE_LABELS: Record<string, string> = {
 };
 
 const TABLE_COLS = 8;
+const NEW_SITE = "__new__";
 
 type Site = { id: string; name: string };
 
@@ -59,6 +60,7 @@ export function EditableOrderRow({
 }) {
   const router = useRouter();
   const [editing, setEditing] = useState(false);
+  const [creatingSite, setCreatingSite] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [peterDate, setPeterDate] = useState(todayISO());
 
@@ -84,6 +86,7 @@ export function EditableOrderRow({
               startTransition(async () => {
                 await updateOrder(order.id, formData);
                 setEditing(false);
+                setCreatingSite(false);
               });
             }}
             className="space-y-2"
@@ -97,14 +100,44 @@ export function EditableOrderRow({
                 <option value="hodiny">Hodinovka</option>
               </select>
               <input type="text" name="customer_name" defaultValue={order.customer_name ?? ""} placeholder="Zákazník" className="input" />
-              <select name="site_id" defaultValue={order.site_id ?? ""} className="input">
-                <option value="">Bez stavby</option>
-                {sites.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
+              {creatingSite ? (
+                <div className="flex items-center gap-1">
+                  <input
+                    type="text"
+                    name="new_site_name"
+                    placeholder="Názov novej stavby"
+                    required
+                    autoFocus
+                    className="input"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setCreatingSite(false)}
+                    aria-label="Radšej vybrať existujúcu stavbu"
+                    title="Radšej vybrať existujúcu stavbu"
+                    className="btn-ghost btn-sm px-2"
+                  >
+                    ✕
+                  </button>
+                </div>
+              ) : (
+                <select
+                  name="site_id"
+                  defaultValue={order.site_id ?? ""}
+                  onChange={(e) => {
+                    if (e.target.value === NEW_SITE) setCreatingSite(true);
+                  }}
+                  className="input"
+                >
+                  <option value="">Bez stavby</option>
+                  {sites.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
+                  <option value={NEW_SITE}>+ Nová stavba…</option>
+                </select>
+              )}
             </div>
             <div className="grid grid-cols-3 gap-2 md:grid-cols-6">
               <input type="date" name="order_date" defaultValue={order.order_date} required className="input" />
@@ -138,7 +171,14 @@ export function EditableOrderRow({
               <button type="submit" disabled={isPending} className="btn-primary btn-sm">
                 Uložiť
               </button>
-              <button type="button" onClick={() => setEditing(false)} className="btn-secondary btn-sm">
+              <button
+                type="button"
+                onClick={() => {
+                  setEditing(false);
+                  setCreatingSite(false);
+                }}
+                className="btn-secondary btn-sm"
+              >
                 Zrušiť
               </button>
             </div>
