@@ -1,20 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { signOut } from "@/app/actions";
-import { ScaffoldDecoration } from "@/components/scaffold-decoration";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { getStoredTheme, type Theme } from "@/lib/theme";
-
-// Ťažká Three.js scéna (bloom shader) — dynamický import, aby sa jej kód (aj celá knižnica three)
-// nesťahoval a neparsoval na každej stránke, len keď je naozaj potrebná (tmavý režim).
-const CosmicDustBackground = dynamic(
-  () => import("@/components/cosmic-dust-background").then((m) => m.CosmicDustBackground),
-  { ssr: false }
-);
 
 type NavItem = {
   href: string;
@@ -138,20 +128,8 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [theme, setTheme] = useState<Theme>("dark");
-
-  useEffect(() => {
-    setTheme(getStoredTheme());
-    const handler = (e: Event) => setTheme((e as CustomEvent<Theme>).detail);
-    window.addEventListener("themechange", handler);
-    return () => window.removeEventListener("themechange", handler);
-  }, []);
-
   return (
     <div className="relative flex min-h-screen overflow-hidden bg-background">
-      {theme === "dark" && <CosmicDustBackground />}
-      <ScaffoldDecoration side="right" />
-
       {/* Desktop sidebar */}
       <aside className="relative z-10 hidden w-60 shrink-0 flex-col border-r border-ink-100 bg-surface md:flex">
         <div className="flex items-center gap-2 px-5 py-5">
@@ -192,7 +170,7 @@ export function AppShell({
           </button>
         </div>
 
-        <main className="min-w-0 flex-1 lg:pr-40 xl:pr-52 2xl:pr-64">{children}</main>
+        <main className="min-w-0 flex-1">{children}</main>
       </div>
 
       {mobileOpen && (
