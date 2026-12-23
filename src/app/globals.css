@@ -204,3 +204,32 @@ th {
   font-family: var(--font-plex), monospace;
   letter-spacing: 0.08em;
 }
+
+/* Tlač: bez menu, vždy čierne na bielom. */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --background: #fff;
+    --foreground: #000;
+    --card: #fff;
+    --surface: #fff;
+    --color-amber-400: #9a3412;
+    --color-ink-200: #999;
+    --color-ink-500: #333;
+    --color-ink-600: #222;
+    --color-ink-700: #111;
+    --color-ink-900: #000;
+    --color-ink-950: #000;
+  }
+  .card {
+    break-inside: avoid;
+  }
+}

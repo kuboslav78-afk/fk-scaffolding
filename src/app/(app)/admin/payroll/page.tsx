@@ -55,7 +55,12 @@ export default async function PayrollPage({
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 md:px-8 md:py-8">
-      <h1 className="text-2xl font-semibold text-ink-900">Výplaty</h1>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h1 className="text-2xl font-semibold text-ink-900">Výplaty</h1>
+        <Link href={`/admin/payroll/vykaz?month=${monthParamString(year, monthIndex)}`} className="btn-primary">
+          Hromadný príkaz a QR
+        </Link>
+      </div>
 
       <div className="flex items-center justify-between">
         <h2 className="font-semibold text-ink-900">

@@ -63,9 +63,9 @@ export function AppShell({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   return (
-    <div className="relative flex min-h-screen overflow-hidden bg-background">
+    <div className="relative flex min-h-screen overflow-hidden bg-background print:block print:overflow-visible">
       {/* Desktop sidebar */}
-      <aside className="relative z-10 hidden w-60 shrink-0 flex-col border-r-2 border-ink-950 bg-surface md:flex">
+      <aside className="no-print relative z-10 hidden w-60 shrink-0 flex-col border-r-2 border-ink-950 bg-surface md:flex">
         <div className="border-b-2 border-ink-950 px-5 py-5">
           <Logo />
         </div>
@@ -83,7 +83,7 @@ export function AppShell({
 
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         {/* Mobile topbar */}
-        <div className="flex items-center justify-between border-b-2 border-ink-950 bg-surface px-4 py-3 md:hidden">
+        <div className="no-print flex items-center justify-between border-b-2 border-ink-950 bg-surface px-4 py-3 md:hidden">
           <Logo size={36} />
           <button
             onClick={() => setMobileOpen(true)}
