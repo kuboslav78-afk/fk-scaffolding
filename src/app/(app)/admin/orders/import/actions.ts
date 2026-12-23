@@ -238,6 +238,15 @@ export async function checkInvoiceImport(rows: ImportRow[]): Promise<CheckedRow[
       });
     }
 
+    // Na tej istej stavbe býva viac hodinoviek — vyber jedinú so zhodnou sumou, ktorá ešte nemá faktúru.
+    if (matches.length > 1 && matches.every((o) => !o.order_number)) {
+      const invoiced = new Set((existingInvoices ?? []).map((i) => i.order_id));
+      const sameAmount = matches.filter(
+        (o) => o.price != null && Math.abs(o.price - row.amount) <= 0.5 && !invoiced.has(o.id)
+      );
+      if (sameAmount.length === 1) matches = sameAmount;
+    }
+
     if (matches.length === 0) {
       return {
         ...row,

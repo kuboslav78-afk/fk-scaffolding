@@ -27,11 +27,12 @@ export type ParsedInvoice = {
 const LINE_ITEM_RE = /Z-(\d+)\s+\d+%\s+[0-9][0-9\s]*,\d{2}\s+([0-9][0-9\s]*,\d{2})/g;
 
 /**
- * Hodinovka nemá Z-XXX referenciu, riadok má tvar "Berg am lain hod. 0% 0,00 3 016,00 3 016,00 26,00 116" -
- * názov stavby, sadzba DPH, DPH suma, celková cena (2x), jednotková cena, počet hodín.
+ * Hodinovka nemá Z-XXX referenciu, riadok má tvar "Berg am lain 84,5 hod. 0% 0,00 2 366,00 2 366,00 2 366,00 1" -
+ * názov stavby, počet hodín (nemusí tam byť), sadzba DPH, DPH suma, cena riadku.
+ * Sumy čítame po trojiciach číslic, aby sa dve susedné sumy nezliali do jednej.
  */
 const HOURLY_ITEM_RE =
-  /([^\d\n\t]+?)\s+hod\.\s+\d+%\s+[0-9][0-9\s]*,\d{2}\s+([0-9][0-9\s]*,\d{2})\s*\t[0-9][0-9\s]*,\d{2}\s*\t[0-9][0-9\s]*,\d{2}\s*\t\d+/g;
+  /^([^\n\t]+?)[ \t]+(?:\d+(?:,\d+)?[ \t]*)?hod\.[ \t]+\d+%[ \t]+\d{1,3}(?:[ \u00a0]?\d{3})*,\d{2}[ \t]+(\d{1,3}(?:[ \u00a0]?\d{3})*,\d{2})/gm;
 
 export async function parseInvoicePdf(buffer: Buffer): Promise<ParsedInvoice> {
   const parser = new PDFParse({ data: buffer });
